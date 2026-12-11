@@ -1,11 +1,12 @@
 package com.project.addwordsinalist
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -16,6 +17,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var listView: ListView
     lateinit var arrayAdapter: ArrayAdapter<*>
     private val notes = mutableListOf<Note>()
+
+    /*private var listener: OnItemClickListener? = null
+
+    fun setOnItemClickListener(listener: OnItemClickListener?) {
+        this.listener = listener
+    }
+
+    interface OnItemClickListener {
+        fun onItemClick(position: Int)
+        fun onDeleteClick(position: Int)
+    }*/
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,8 +41,9 @@ class MainActivity : AppCompatActivity() {
 
         // Add initial item(s)
         // notes.add(Note("Sample Title", "Sample Description", 0))
-
+        // R.layout.note_view
         listView = findViewById(R.id.word_list)
+        // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
         arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
         listView.adapter = arrayAdapter
     }
@@ -48,4 +61,27 @@ class MainActivity : AppCompatActivity() {
         notes.add(newNote)
         arrayAdapter.notifyDataSetChanged()
     }
+
+    fun onDeleteItem(view: View){
+
+    }
+
+    public fun onListItemClick(
+        listView: ListView?,
+        itemView: View?,
+        position: Int,
+        id: Long
+    ) {
+        val noteIntent = Intent(this, NoteActivity::class.java).apply {
+            // data = Uri.parse(fileUrl)
+        }
+
+        try {
+            startActivity(noteIntent)
+        } catch (e: ActivityNotFoundException) {
+            // Define what your app should do if no activity can handle the intent.
+        }
+    }
+
+
 }
