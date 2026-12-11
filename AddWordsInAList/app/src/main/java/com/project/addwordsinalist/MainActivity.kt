@@ -4,13 +4,17 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.AdapterView
+import android.widget.AdapterView.OnItemClickListener
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+
 
 class MainActivity : AppCompatActivity() {
 
@@ -43,9 +47,29 @@ class MainActivity : AppCompatActivity() {
         // notes.add(Note("Sample Title", "Sample Description", 0))
         // R.layout.note_view
         listView = findViewById(R.id.word_list)
+
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_list_item_1,
+            notes
+        )
         // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
         arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
         listView.adapter = arrayAdapter
+
+
+        listView.setOnItemClickListener(object : OnItemClickListener {
+            override fun onItemClick(
+                parent: AdapterView<*>?,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
+                //step 8 getting value form list
+                val value: String = adapter.getItem(position).toString()
+                Toast.makeText(getApplicationContext(), value, Toast.LENGTH_SHORT).show()
+            }
+        })
     }
 
     fun onSave(view: View) {
