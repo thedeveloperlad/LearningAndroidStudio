@@ -48,17 +48,12 @@ class MainActivity : AppCompatActivity() {
         // R.layout.note_view
         listView = findViewById(R.id.word_list)
 
-        val adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_list_item_1,
-            notes
-        )
         // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
         arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
         listView.adapter = arrayAdapter
 
 
-        listView.setOnItemClickListener(object : OnItemClickListener {
+        /*listView.setOnItemClickListener(object : OnItemClickListener {
             override fun onItemClick(
                 parent: AdapterView<*>?,
                 view: View?,
@@ -69,7 +64,15 @@ class MainActivity : AppCompatActivity() {
                 val value: String = adapter.getItem(position).toString()
                 Toast.makeText(getApplicationContext(), value, Toast.LENGTH_SHORT).show()
             }
-        })
+        })*/
+
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_list_item_1,
+            notes
+        )
+
+        setupListClickListener(listView, notes)
     }
 
     fun onSave(view: View) {
@@ -89,22 +92,22 @@ class MainActivity : AppCompatActivity() {
     fun onDeleteItem(view: View){
 
     }
+    private fun setupListClickListener(listView: ListView, notes: List<Note>) {
+        listView.setOnItemClickListener { _, _, position, _ ->
 
-    public fun onListItemClick(
-        listView: ListView?,
-        itemView: View?,
-        position: Int,
-        id: Long
-    ) {
-        val noteIntent = Intent(this, NoteActivity::class.java).apply {
-            // data = Uri.parse(fileUrl)
+            val value: String = listView.adapter.getItem(position).toString()
+            Toast.makeText(getApplicationContext(), value, Toast.LENGTH_SHORT).show()
+            // val selectedNote = notes[position]
+            // openNoteView(selectedNote)
         }
+    }
 
-        try {
-            startActivity(noteIntent)
-        } catch (e: ActivityNotFoundException) {
-            // Define what your app should do if no activity can handle the intent.
+    private fun openNoteView(note: Note) {
+        val intent = Intent(this, NoteActivity::class.java).apply {
+            putExtra("NOTE_TITLE", note.title)
+            putExtra("NOTE_DESCRIPTION", note.description)
         }
+        startActivity(intent)
     }
 
 
