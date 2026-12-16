@@ -3,6 +3,7 @@ package com.project.addwordsinalist
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.AdapterView.OnItemClickListener
@@ -33,6 +34,8 @@ class MainActivity : AppCompatActivity() {
         fun onDeleteClick(position: Int)
     }*/
 
+    private lateinit var dbHelper: DatabaseHelper
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -43,6 +46,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        dbHelper = DatabaseHelper(this)
         // Add initial item(s)
         // notes.add(Note("Sample Title", "Sample Description", 0))
         // R.layout.note_view
@@ -79,14 +83,26 @@ class MainActivity : AppCompatActivity() {
         val myTitleTextView = findViewById<TextView>(R.id.titleId)
         val myDescriptionTextView = findViewById<TextView>(R.id.descriptionId)
 
-        val title:String = myTitleTextView.text.toString()
-        val description:String = myDescriptionTextView.text.toString()
+        val titleText:String = myTitleTextView.text.toString()
+        val descriptionText:String = myDescriptionTextView.text.toString()
 
         // Toast.makeText(applicationContext, "Save Button!!\n" + title, Toast.LENGTH_SHORT).show()
 
-        val newNote = Note(title, description, notes.size)
+        val newNote = Note(titleText, descriptionText, notes.size)
         notes.add(newNote)
         arrayAdapter.notifyDataSetChanged()
+
+        // Insert Notes on DataBase
+        val newNoteSQL = NoteModel(title = titleText, content = descriptionText)
+        val insertedId = dbHelper.insertNote(newNoteSQL)
+    }
+
+    fun onReadItems(view: View){
+        val allNotes = dbHelper.getAllNotes()
+        for (note in allNotes) {
+            // @Log testing Data Base
+            Log.d("SQLite", "ID: ${note.id} | Title: ${note.title}")
+        }
     }
 
     fun onDeleteItem(view: View){
@@ -103,11 +119,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openNoteView(note: Note) {
+
+        /*
         val intent = Intent(this, NoteActivity::class.java).apply {
             putExtra("NOTE_TITLE", note.title)
             putExtra("NOTE_DESCRIPTION", note.description)
         }
-        startActivity(intent)
+        startActivity(intent)*/
     }
 
 
