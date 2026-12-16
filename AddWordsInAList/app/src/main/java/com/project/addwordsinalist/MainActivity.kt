@@ -103,6 +103,13 @@ class MainActivity : AppCompatActivity() {
             // @Log testing Data Base
             Log.d("SQLite", "ID: ${note.id} | Title: ${note.title}")
         }
+
+        listView = findViewById(R.id.word_list)
+
+        // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
+        arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, allNotes)
+        listView.adapter = arrayAdapter
+
     }
 
     fun onDeleteItem(view: View){
