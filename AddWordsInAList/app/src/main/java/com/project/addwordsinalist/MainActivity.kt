@@ -47,14 +47,16 @@ class MainActivity : AppCompatActivity() {
         }
 
         dbHelper = DatabaseHelper(this)
+
+        loadDatabaseItems(dbHelper)
         // Add initial item(s)
         // notes.add(Note("Sample Title", "Sample Description", 0))
         // R.layout.note_view
-        listView = findViewById(R.id.word_list)
+        //listView = findViewById(R.id.word_list)
 
         // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
-        arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
-        listView.adapter = arrayAdapter
+        // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
+        // listView.adapter = arrayAdapter
 
 
         /*listView.setOnItemClickListener(object : OnItemClickListener {
@@ -110,6 +112,16 @@ class MainActivity : AppCompatActivity() {
         arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, allNotes)
         listView.adapter = arrayAdapter
 
+    }
+
+    fun loadDatabaseItems(databaseHelper: DatabaseHelper){
+        val allNotes = databaseHelper.getAllNotes()
+
+        listView = findViewById(R.id.word_list)
+
+        // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
+        arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, allNotes)
+        listView.adapter = arrayAdapter
     }
 
     fun onDeleteItem(view: View){
