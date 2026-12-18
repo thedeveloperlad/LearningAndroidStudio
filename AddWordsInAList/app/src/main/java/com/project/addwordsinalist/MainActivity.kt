@@ -97,6 +97,8 @@ class MainActivity : AppCompatActivity() {
         // Insert Notes on DataBase
         val newNoteSQL = NoteModel(title = titleText, content = descriptionText)
         val insertedId = dbHelper.insertNote(newNoteSQL)
+
+        loadDatabaseItems(dbHelper)
     }
 
     fun onReadItems(view: View){
@@ -120,8 +122,30 @@ class MainActivity : AppCompatActivity() {
         listView = findViewById(R.id.word_list)
 
         // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
-        arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, allNotes)
-        listView.adapter = arrayAdapter
+        // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, allNotes)
+        // listView.adapter = arrayAdapter
+
+
+        /*
+			//@Example of Note
+			val notesList = mutableListOf(
+            	Note("Groceries", "Buy milk, eggs, and bread", 0),
+            	Note("Meeting", "Project sync at 3:00 PM", 1),
+            	Note("Workout", "30 minutes of cardio", 2)
+        	)
+		*/
+
+        val notesList = mutableListOf<Note>()
+
+        for (note in allNotes) {
+            // @Log testing Data Base
+            // Log.d("SQLite", "ID: ${note.id} | Title: ${note.title}")
+
+            notesList.add(Note(note.title, note.content, note.id))
+        }
+        // Attach the custom adapter
+        val adapter = NoteAdapter(this, notesList)
+        listView.adapter = adapter
     }
 
     fun onDeleteItem(view: View){
