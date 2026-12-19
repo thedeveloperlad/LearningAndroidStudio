@@ -90,9 +90,9 @@ class MainActivity : AppCompatActivity() {
 
         // Toast.makeText(applicationContext, "Save Button!!\n" + title, Toast.LENGTH_SHORT).show()
 
-        val newNote = Note(titleText, descriptionText, notes.size)
-        notes.add(newNote)
-        arrayAdapter.notifyDataSetChanged()
+        // val newNote = Note(titleText, descriptionText, notes.size)
+        // notes.add(newNote)
+        // arrayAdapter.notifyDataSetChanged()
 
         // Insert Notes on DataBase
         val newNoteSQL = NoteModel(title = titleText, content = descriptionText)
@@ -108,12 +108,28 @@ class MainActivity : AppCompatActivity() {
             Log.d("SQLite", "ID: ${note.id} | Title: ${note.title}")
         }
 
-        listView = findViewById(R.id.word_list)
+        // listView = findViewById(R.id.word_list)
 
         // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
-        arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, allNotes)
-        listView.adapter = arrayAdapter
+        // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, allNotes)
+        // listView.adapter = arrayAdapter
+        loadDatabaseItems(dbHelper)
+    }
 
+    fun onDeleteNote(view: View){
+        val rowView = view.parent as View
+
+        // Find the hidden TextView inside that specific row
+        val idTextView = rowView.findViewById<TextView>(R.id.noteId)
+        val noteId = idTextView.text.toString().toIntOrNull()
+
+        if (noteId != null) {
+            // Delete from our SQLite database
+            dbHelper.deleteNote(noteId)
+
+            // Remove from your list and refresh the ListView
+            loadDatabaseItems(dbHelper)
+        }
     }
 
     fun loadDatabaseItems(databaseHelper: DatabaseHelper){
@@ -140,7 +156,6 @@ class MainActivity : AppCompatActivity() {
         for (note in allNotes) {
             // @Log testing Data Base
             // Log.d("SQLite", "ID: ${note.id} | Title: ${note.title}")
-
             notesList.add(Note(note.title, note.content, note.id))
         }
         // Attach the custom adapter
