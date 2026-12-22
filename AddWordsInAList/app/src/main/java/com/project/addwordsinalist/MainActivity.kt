@@ -49,30 +49,7 @@ class MainActivity : AppCompatActivity() {
         dbHelper = DatabaseHelper(this)
 
         loadDatabaseItems(dbHelper)
-        // Add initial item(s)
-        // notes.add(Note("Sample Title", "Sample Description", 0))
-        // R.layout.note_view
-        //listView = findViewById(R.id.word_list)
-
-        // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
-        // arrayAdapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, notes)
-        // listView.adapter = arrayAdapter
-
-
-        /*listView.setOnItemClickListener(object : OnItemClickListener {
-            override fun onItemClick(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                //step 8 getting value form list
-                val value: String = adapter.getItem(position).toString()
-                Toast.makeText(getApplicationContext(), value, Toast.LENGTH_SHORT).show()
-            }
-        })*/
-
-        val adapter = ArrayAdapter(
+                val adapter = ArrayAdapter(
             this,
             android.R.layout.simple_list_item_1,
             notes
@@ -163,6 +140,16 @@ class MainActivity : AppCompatActivity() {
         listView.adapter = adapter
     }
 
+    fun onAddNewNoteDialog(view: View){
+        Toast.makeText(getApplicationContext(), "Add New Note Dialog Button", Toast.LENGTH_SHORT).show()
+
+        val intent = Intent(this, NoteActivity::class.java).apply {
+            // putExtra("NOTE_TITLE", note.title)
+            // putExtra("NOTE_DESCRIPTION", note.description)
+        }
+        startActivity(intent)
+    }
+
     fun onDeleteItem(view: View){
 
     }
@@ -175,16 +162,4 @@ class MainActivity : AppCompatActivity() {
             // openNoteView(selectedNote)
         }
     }
-
-    private fun openNoteView(note: Note) {
-
-        /*
-        val intent = Intent(this, NoteActivity::class.java).apply {
-            putExtra("NOTE_TITLE", note.title)
-            putExtra("NOTE_DESCRIPTION", note.description)
-        }
-        startActivity(intent)*/
-    }
-
-
 }

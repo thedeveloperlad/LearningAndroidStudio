@@ -87,4 +87,14 @@ class DatabaseHelper(context: Context) :
         db.close()
         return rowsDeleted
     }
+
+    fun resetDatabase() {
+        val db = this.writableDatabase
+        // Delete all rows from our table
+        db.execSQL("DELETE FROM 'notes.db'")
+
+        // Reset the auto-increment counter back to 0 (so the next ID is 1)
+        db.execSQL("DELETE FROM sqlite_sequence WHERE name= 'notes.db'")
+        db.close()
+    }
 }

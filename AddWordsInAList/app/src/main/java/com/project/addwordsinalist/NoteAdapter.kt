@@ -17,7 +17,7 @@ class NoteAdapter(context: Context, private val notes: List<Note>)
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         
         val view = convertView ?: LayoutInflater.from(context)
-            .inflate(R.layout.note_view, parent, false)
+            .inflate(R.layout.note_item, parent, false)
 
         val currentNote = notes[position]
 
