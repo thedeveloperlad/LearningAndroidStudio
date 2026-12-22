@@ -13,4 +13,6 @@
     <string name="click_me">CLICK ON ME</string>
     <string name="new_button_text">BELOW</string>
     <string name="to_hint">Hint</string>
+    <string name="submit">Submit</string>
+    <string name="extended_fab_label">Add New Note</string>
 </resources>

@@ -5,7 +5,9 @@ plugins {
 android {
     namespace = "com.project.addwordsinalist"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
@@ -40,4 +42,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
+    implementation(composeBom)
+    implementation("androidx.compose.material3:material3")
+    implementation("com.google.android.material:material:1.12.0")
 }
