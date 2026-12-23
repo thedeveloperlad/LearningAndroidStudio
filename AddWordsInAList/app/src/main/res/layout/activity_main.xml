@@ -17,15 +17,31 @@
         android:paddingRight="16dp"
         android:paddingTop="16dp">
 
-    <EditText
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/titleId"
-        android:hint="@string/title" />
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-    <!-- <EditText
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" /> -->
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/my_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="?attr/colorPrimary"
+                android:elevation="4dp"
+                android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+                app:title="Notes App" />
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <!-- <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/titleId"
+            android:hint="@string/title" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
 
     <EditText
         android:layout_width="match_parent"
@@ -43,7 +59,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="right"
         android:onClick="onSave"
-        android:text="@string/save" />
+        android:text="@string/save" /> -->
 
     <Button
         android:layout_width="wrap_content"
